@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crime Hotspot Detection</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <aside class="panel">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1>Crime Hotspot Detection</h1>
+          <p>Karnataka AI/ML route safety dashboard</p>
+        </div>
+      </div>
+
+      <label>
+        Google Maps API Key
+        <input id="apiKey" type="password" placeholder="Paste API key" />
+      </label>
+      <button id="loadMap">Load Map</button>
+
+      <div class="divider"></div>
+
+      <label>
+        Source
+        <input id="source" type="text" placeholder="Example: Majestic, Bengaluru" autocomplete="off" />
+      </label>
+      <button id="useLocation" disabled>Use My Location</button>
+      <label>
+        Destination
+        <input id="destination" type="text" placeholder="Example: MG Road, Bengaluru" autocomplete="off" />
+      </label>
+      <button id="findRoutes" disabled>Find Routes</button>
+
+      <section class="legend">
+        <div><span class="dot green"></span>Low crime</div>
+        <div><span class="dot yellow"></span>Medium crime</div>
+        <div><span class="dot red"></span>High crime</div>
+      </section>
+
+      <section id="routeSummary" class="summary"></section>
+
+      <section id="modelMetrics" class="metric-strip"></section>
+
+      <section>
+        <h2>Hotspot Details</h2>
+        <div id="hotspotDetails" class="details-panel">
+          Click or hover a colored hotspot marker.
+        </div>
+      </section>
+
+      <section>
+        <h2>Live Feed</h2>
+        <div id="liveFeed" class="feed"></div>
+      </section>
+    </aside>
+
+    <main>
+      <div id="map" class="map">
+        <div class="empty-state">Load Google Maps to view hotspots and safe routes.</div>
+      </div>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
